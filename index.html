@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3-Card Product Gallery</title>
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #e0f2fe, #fdf4ff);
+      --text: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.9);
+    }
+    body.dark {
+      --bg: linear-gradient(135deg, #0f172a, #1e293b);
+      --text: #f1f5f9;
+      --card-bg: rgba(30, 41, 59, 0.95);
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--text);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      backdrop-filter: blur(8px);
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover img {
+      transform: scale(1.06);
+    }
+    .info {
+      padding: 18px;
+    }
+    .info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .cta {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta:hover {
+      background: #1e4db7;
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Featured Tech Accessories</h1>
+      <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
+    </header>
+
+    <section class="gallery">
+      <div class="card">
+        <img src="./images/img1.jpg" alt="Wireless Controller">
+        <div class="info">
+          <h3>Pro Wireless Controller</h3>
+          <p>Ergonomic design with haptic feedback, adaptive triggers, and 20hr battery life.</p>
+          <div class="price-row"><span>₦28,000</span><button class="cta">Buy</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./images/img2.jpg" alt="Gaming Dock">
+        <div class="info">
+          <h3>Ultimate Gaming Dock</h3>
+          <p>Compact 4K-ready dock with passthrough charging and ultra-low latency TV mode.</p>
+          <div class="price-row"><span>₦45,000</span><button class="cta">Buy</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./images/img3.jpg" alt="Battery Pack">
+        <div class="info">
+          <h3>Rechargeable Battery Pack</h3>
+          <p>Ultra-lightweight battery extension with 8–12 hours runtime and fast charging.</p>
+          <div class="price-row"><span>₦12,500</span><button class="cta">Buy</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
